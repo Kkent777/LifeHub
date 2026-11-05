@@ -1,0 +1,15 @@
+# Xcode local state and build products
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+.build-evidence/
+*.xcresult
+*.ipa
+*.dSYM/
+# Personal credentials and local runtime stores
+.env
+.env.*
+*.p12
+*.mobileprovision
