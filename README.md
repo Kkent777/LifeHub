@@ -1,44 +1,18 @@
 # LifeHub
 
-A native iPhone organiser for tasks, bills, expiry dates and routines, built with **SwiftUI and SwiftData**.
+A native iPhone organiser for tasks, bills, expiry dates and routines. LifeHub stores items in SwiftData, schedules local notifications and shows completion history with Swift Charts.
 
-LifeHub connects everyday responsibilities with local reminders, activity weather, completion insights and an optional AI planner. It began as a university project and is presented here as a personal portfolio application by **Chenglin Li**.
-
-## What the app does
-
-- **Today and Life:** create, edit, search, filter, complete and delete four kinds of item. Changes use explicit save and rollback rather than saving unfinished forms.
-- **Recurring responsibilities:** retain completed history and calculate the next occurrence, including month ends and daylight-saving boundaries.
-- **Weather planning:** look up a city and compare a task or routine's activity time with an Open-Meteo forecast. Cached results retain their timestamp when the network is unavailable.
-- **Notifications:** manage permission, deadline reminders and weather-dependent reminder reconciliation.
-- **Insights:** explore completion history by date and category, with charts that lead back to the underlying records.
-- **AI Planner:** turn a written goal into editable task drafts through Google Gemini. Review and explicitly confirm the drafts before saving them.
+Recurring items retain their completion history when the next occurrence is created. Open-Meteo forecasts help plan outdoor activities. An optional Gemini planner turns a written goal into task drafts for review before saving.
 
 ## Run locally
 
-1. Clone the repository and open `LifeHub.xcodeproj` in Xcode.
-2. Select the shared **LifeHub** scheme and an installed iPhone simulator.
-3. Run with **⌘R**. No third-party Swift packages are required.
-4. For a physical device, choose your own development team under **Signing & Capabilities**.
+Open `LifeHub.xcodeproj` in Xcode, select the **LifeHub** scheme and choose an iPhone simulator running iOS 17 or later. Build and run with **⌘R**. To run on a physical iPhone, select your development team under **Signing & Capabilities**.
 
-The deployment target is iOS 17. The public source was compiled with Xcode 27.1; this does not establish testing on every supported iOS version.
-
-The core organiser works without an account or an AI key. For the optional planner, open **AI Planner → AI connection** and enter your own Gemini key. It is stored in the device Keychain. No shared credential is included in this repository. Live AI availability depends on your provider access and configured model.
-
-## Structure
-
-| Directory | Responsibility |
-| --- | --- |
-| `LifeHub/App` | Startup and app navigation |
-| `LifeHub/Models` | Persistent entities and editable draft values |
-| `LifeHub/Features` | Screens, forms and feature-specific presentation |
-| `LifeHub/Services` | Persistence transactions, recurrence, weather, reminders and AI integration |
-| `LifeHub/Shared` | Shared visual styling and preview support |
-| `LifeHubTests` | Unit and integration tests, including a synthetic migration fixture |
-| `LifeHubUITests` | Interface and workflow tests |
+The core organiser works without an account. To enable AI drafts, open **AI Planner → AI connection** and enter your Gemini API key. The app stores it in the device Keychain.
 
 ## Tests
 
-Use **Product → Test** in Xcode. To run the regular unit suite from a terminal, substitute a simulator installed on your machine:
+Use **Product → Test** in Xcode. To run the unit tests from a terminal, substitute an installed simulator name:
 
 ```sh
 xcodebuild -project LifeHub.xcodeproj -scheme LifeHub \
@@ -46,20 +20,12 @@ xcodebuild -project LifeHub.xcodeproj -scheme LifeHub \
   -only-testing:LifeHubTests -parallel-testing-enabled NO test
 ```
 
-Publication verification: Xcode 27.1 built the app and test targets, and **85/85 regular unit tests passed** on an isolated iOS 27.0 iPhone 18 Pro simulator. UI tests were compiled but not executed in this review.
+Demo-data and live-notification checks are opt-in. An ordinary launch starts without demo records.
 
-Some demonstration-data and live-notification checks are explicitly opt-in. Ordinary app launch does not insert demonstration records. Build products, result bundles, signing profiles, personal Xcode state and course submission documents are excluded from this public repository.
+## Data and integrations
 
-## Data and limitations
-
-Items remain in the local SwiftData store. Weather requests send a city query or coordinates to Open-Meteo. AI generation sends the entered goal and current date/time zone; it does not upload the saved Life item collection. Background weather refresh and physical-device notification delivery are not guaranteed by a successful simulator build.
-
-This is a portfolio prototype, not a claim of production deployment or support. Calendar integration, automatic location tracking and cloud account synchronisation are not implemented features.
+Items are stored on the device. Weather lookups send a city or coordinates to [Open-Meteo](https://open-meteo.com/). [Gemini](https://ai.google.dev/) receives the goal entered in the planner and the current date and time zone. Saved organiser items stay on the device. Notification delivery and background weather updates depend on device settings. Calendar integration, automatic location tracking and cloud account sync are outside the current feature set.
 
 ## Credits
 
-Built with Apple SwiftUI, SwiftData, Swift Charts, UserNotifications, Foundation and Security. Weather is provided by [Open-Meteo](https://open-meteo.com/); optional AI generation uses [Google Gemini](https://ai.google.dev/). Implementation, debugging, documentation and artwork used AI assistance, with developer review. Third-party services and materials retain their respective terms.
-
-中文：LifeHub 是个人生活与学习事项管理作品，涵盖本地数据、周期事项、天气提醒、历史统计及需用户确认的 AI 计划草稿。此仓库保留可阅读和构建的项目代码，课程提交、评分与个人配置单独保存。
-
-[中文项目简介（PDF）](docs/portfolio/Project-Brief-ZH.pdf)
+Built with SwiftUI, SwiftData, Swift Charts, UserNotifications, Foundation and Security. Development, documentation and artwork used AI assistance with developer review. Third-party services and materials retain their respective terms.
