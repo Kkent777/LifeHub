@@ -61,3 +61,5 @@ This is a portfolio prototype, not a claim of production deployment or support. 
 Built with Apple SwiftUI, SwiftData, Swift Charts, UserNotifications, Foundation and Security. Weather is provided by [Open-Meteo](https://open-meteo.com/); optional AI generation uses [Google Gemini](https://ai.google.dev/). Implementation, debugging, documentation and artwork used AI assistance, with developer review. Third-party services and materials retain their respective terms.
 
 中文：LifeHub 是个人生活与学习事项管理作品，涵盖本地数据、周期事项、天气提醒、历史统计及需用户确认的 AI 计划草稿。此仓库保留可阅读和构建的项目代码，课程提交、评分与个人配置单独保存。
+
+[中文项目简介（PDF）](docs/portfolio/Project-Brief-ZH.pdf)
